@@ -1,0 +1,20 @@
+
+# Replace `yourdomain.com` with your real domain and `you@example.com` with your email
+# Caddy will obtain TLS certificates automatically for a public domain.
+yourdomain.com {
+    reverse_proxy searxng:8080 {
+        # Forward client IP information so SearXNG's limiter can determine
+        # the real client address. These headers are required for correct IP
+        # rate-limiting and pass/block lists.
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+    tls you@example.com
+}
+
+# For local testing without exposing Caddy's ports in docker-compose, use the block below
+# and comment out the `ports:` mapping for `caddy` in `docker-compose.yaml`.
+# http://localhost:8888 {
+#    reverse_proxy searxng:8080
+# }

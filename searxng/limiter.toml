@@ -1,0 +1,14 @@
+# Minimal limiter.toml based on SearXNG's botdetection sections.
+# Only set values you need. Do NOT put a top-level 'limiter' key; use
+# 'botdetection' subsections (otherwise the schema validation will fail).
+
+[botdetection.ip_limit]
+# enable link_token method which uses valkey (redis) to store tokens
+link_token = true
+
+[botdetection.ip_lists]
+# keep these empty unless you want to add pass/block lists
+# pass = []
+# block = []
+
+# End of file

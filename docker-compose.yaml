@@ -1,0 +1,57 @@
+services:
+  caddy:
+    image: docker.io/library/caddy:2-alpine
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  searxng:
+    image: docker.io/searxng/searxng:latest
+    container_name: searxng
+    restart: unless-stopped
+    # If you want to access SearXNG directly (bypass Caddy) expose a host port.
+    # Example: bind host port 8888 to container 8080. This binds to all host
+    # interfaces (0.0.0.0) so the service is reachable from LAN/other hosts.
+    ports:
+      - "8888:8080"  # host port 8888 -> container 8080
+  # Use the image's default entrypoint (don't override with a non-existent path)
+    volumes:
+      # Mount the explicit settings file from the project into the container.
+      # This ensures the container uses the repo `settings.yml` and avoids
+      # the container attempting to create/modify the file at runtime.
+      - ./searxng/settings.yml:/etc/searxng/settings.yml:ro
+      # Mount the limiter configuration so the runtime warning is silenced.
+  # limiter.toml mount removed temporarily because an invalid limiter
+  # schema file will crash the worker process. If you want a custom
+  # limiter configuration, add a valid TOML matching SearXNG's schema
+  # and re-add the mount here.
+      - searxng:/var/lib/searxng
+    environment:
+      - SEARXNG_SETTINGS_PATH=/etc/searxng/settings.yml
+      # Disable limiter via environment to avoid reading an invalid limiter.toml
+      # (this setting overrides what would be read from settings.yml).
+      - SEARXNG_LIMITER=false
+    depends_on:
+      - redis
+
+  redis:
+    image: docker.io/valkey/valkey:8-alpine
+    container_name: redis
+    restart: unless-stopped
+    command: valkey-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    #ports:  # Expose only if needed for external tools
+    #  - "127.0.0.1:6379:6379"
+
+volumes:
+  caddy_data:
+  caddy_config:
+  searxng:
+  redis_data:

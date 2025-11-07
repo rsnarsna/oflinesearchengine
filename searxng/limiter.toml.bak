@@ -1,0 +1,4 @@
+# Minimal limiter configuration
+[limiter]
+requests = 60
+period = 60
