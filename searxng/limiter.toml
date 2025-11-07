@@ -11,4 +11,9 @@ link_token = true
 # pass = []
 # block = []
 
+# Development helper: whitelist localhost so local tests and curl requests
+# are not blocked by the limiter. Remove or tighten this before exposing
+# the instance publicly.
+pass = ["127.0.0.1/32"]
+
 # End of file
