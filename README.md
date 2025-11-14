@@ -18,6 +18,8 @@ sudo docker compose up -d
 
 2) Test the web UI
 
+- localhost => http://127.0.0.1:8888/
+
 - Preferred (goes through Caddy and forwards client IP):
 
 ```bash
