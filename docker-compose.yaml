@@ -19,18 +19,18 @@ services:
     # Example: bind host port 8888 to container 8080. This binds to all host
     # interfaces (0.0.0.0) so the service is reachable from LAN/other hosts.
     ports:
-      - "8888:8080"  # host port 8888 -> container 8080
-  # Use the image's default entrypoint (don't override with a non-existent path)
+      - "7777:8080" # host port 7777 -> container 8080
+    # Use the image's default entrypoint (don't override with a non-existent path)
     volumes:
       # Mount the explicit settings file from the project into the container.
       # This ensures the container uses the repo `settings.yml` and avoids
       # the container attempting to create/modify the file at runtime.
       - ./searxng/settings.yml:/etc/searxng/settings.yml:ro
       # Mount the limiter configuration so the runtime warning is silenced.
-  # limiter.toml mount removed temporarily because an invalid limiter
-  # schema file will crash the worker process. If you want a custom
-  # limiter configuration, add a valid TOML matching SearXNG's schema
-  # and re-add the mount here.
+      # limiter.toml mount removed temporarily because an invalid limiter
+      # schema file will crash the worker process. If you want a custom
+      # limiter configuration, add a valid TOML matching SearXNG's schema
+      # and re-add the mount here.
       - searxng:/var/lib/searxng
     environment:
       - SEARXNG_SETTINGS_PATH=/etc/searxng/settings.yml
