@@ -40,7 +40,7 @@ search:
 
 3) server
 
-- `port` / `bind_address`: Where SearXNG listens inside the container (default in this repo: `8888`, `0.0.0.0`).
+- `port` / `bind_address`: Where SearXNG listens inside the container (default in this repo: `7777`, `0.0.0.0`).
 - `base_url`: If set, ensures links in pages include the correct public URL. Highly recommended for reverse proxied setups.
 - `limiter`: `true` or `false`. Controls whether the limiter (bot detection/rate limit) is active.
 - `public_instance`: Enables features intended for public instances. If you are running a private instance, set to `false`.

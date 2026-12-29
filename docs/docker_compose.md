@@ -20,7 +20,7 @@ curl -I -H "Host: yourdomain.com" http://localhost:80
 - Direct to SearXNG (useful for quick local checks):
 
 ```bash
-curl -I -H "X-Real-IP: 1.2.3.4" http://localhost:8888
+curl -I -H "X-Real-IP: 1.2.3.4" http://localhost:7777
 ```
 
 Useful docker commands
@@ -33,7 +33,7 @@ sudo docker compose restart searxng
 
 Troubleshooting 429 Too Many Requests
 
-- If you see HTTP 429 when curling `localhost:8888`, ensure the request includes `X-Real-IP` or use Caddy so
+- If you see HTTP 429 when curling `localhost:7777`, ensure the request includes `X-Real-IP` or use Caddy so
   the limiter can determine the client IP.
 - For development, add `127.0.0.1/32` to `searxng/limiter.toml` under `[botdetection.ip_lists]` to whitelist local calls.
 - After editing `limiter.toml`, make sure ownership is set and restart the container:

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # run_distributed_k6.sh — simple local runner to launch multiple k6 instances
 # Usage: ./run_distributed_k6.sh <instances> <total_rate> <duration> <target_url>
-# Example: ./run_distributed_k6.sh 4 20000 60s http://localhost:8888/?q=test&format=json
+# Example: ./run_distributed_k6.sh 4 20000 60s http://localhost:7777/?q=test&format=json
 
 set -euo pipefail
 if [ "$#" -lt 4 ]; then

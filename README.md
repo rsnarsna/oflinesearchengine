@@ -31,13 +31,13 @@ curl -I -H "Host: yourdomain.com" http://127.0.0.1:80
 3) Quick direct test to SearXNG (bypass Caddy)
 
 ```bash
-curl -I -H "X-Real-IP: 1.2.3.4" http://127.0.0.1:8888
+curl -I -H "X-Real-IP: 1.2.3.4" http://127.0.0.1:7777
 ```
 
 Notes on the limiter and testing
 
 - SearXNG's limiter requires a client IP to make correct decisions. When you
-  target SearXNG directly (port `8888`) you must provide `X-Real-IP` (or
+  target SearXNG directly (port `7777`) you must provide `X-Real-IP` (or
   `X-Forwarded-For`) for tests, otherwise the limiter will often return HTTP
   429 (Too Many Requests).
 - For local tests the recommended approach is to route traffic through Caddy and
@@ -81,7 +81,7 @@ Load testing (quick runbook)
 ```bash
 ./tools/loadtest/smoke_test.sh 30 "http://127.0.0.1:80/?q=test&format=json"
 # or, if you want to hit SearXNG directly (include X-Real-IP):
-./tools/loadtest/smoke_test.sh 30 "http://127.0.0.1:8888/?q=test&format=json" 1.2.3.4
+./tools/loadtest/smoke_test.sh 30 "http://127.0.0.1:7777/?q=test&format=json" 1.2.3.4
 ```
 
 2) Run 1k RPS test (single machine or split across machines):

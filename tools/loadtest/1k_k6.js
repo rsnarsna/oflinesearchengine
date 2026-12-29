@@ -18,7 +18,7 @@ export const options = {
 };
 
 export default function () {
-  const url = __ENV.TARGET || 'http://localhost:8888/?q=test&format=json';
+  const url = __ENV.TARGET || 'http://localhost:7777/?q=test&format=json';
   const ip = __ENV.X_REAL_IP || '1.2.3.4';
   const params = { headers: { 'X-Real-IP': ip } };
   const res = http.get(url, params);

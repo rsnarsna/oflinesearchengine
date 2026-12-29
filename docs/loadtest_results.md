@@ -7,7 +7,7 @@ Test performed
 - Command run (example):
 
 ```bash
-./tools/loadtest/smoke_test.sh 30 "http://127.0.0.1:8888/?q=test&format=json" 1.2.3.4
+./tools/loadtest/smoke_test.sh 30 "http://127.0.0.1:7777/?q=test&format=json" 1.2.3.4
 ```
 
 Observed results (local run)

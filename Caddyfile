@@ -15,6 +15,6 @@ yourdomain.com {
 
 # For local testing without exposing Caddy's ports in docker-compose, use the block below
 # and comment out the `ports:` mapping for `caddy` in `docker-compose.yaml`.
-# http://localhost:8888 {
+# http://localhost:7777 {
 #    reverse_proxy searxng:8080
 # }

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # smoke_test.sh — sequential curl smoke test with X-Real-IP header
 # Usage: ./tools/loadtest/smoke_test.sh [COUNT] [URL] [IP]
-# Example: ./tools/loadtest/smoke_test.sh 50 "http://127.0.0.1:8888/?q=test&format=json" 1.2.3.4
+# Example: ./tools/loadtest/smoke_test.sh 50 "http://127.0.0.1:7777/?q=test&format=json" 1.2.3.4
 
 set -euo pipefail
 COUNT=${1:-30}
-URL=${2:-"http://127.0.0.1:8888/?q=test&format=json"}
+URL=${2:-"http://127.0.0.1:7777/?q=test&format=json"}
 IP=${3:-"1.2.3.4"}
 
 TMP_TIMES=$(mktemp)

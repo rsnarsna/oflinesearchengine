@@ -1,6 +1,6 @@
 -- wrk2 script used for high-rate testing with wrk2. Use wrk2's -R flag to fix rate.
 -- Example:
--- wrk -t8 -c200 -d60s -R10000 -s 50k_wrk.lua --latency http://<host>:8888
+-- wrk -t8 -c200 -d60s -R10000 -s 50k_wrk.lua --latency http://<host>:7777
 
 local counter = 0
 request = function()

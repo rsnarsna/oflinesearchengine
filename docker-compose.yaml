@@ -16,7 +16,7 @@ services:
     container_name: searxng
     restart: unless-stopped
     # If you want to access SearXNG directly (bypass Caddy) expose a host port.
-    # Example: bind host port 8888 to container 8080. This binds to all host
+    # Example: bind host port 7777 to container 8080. This binds to all host
     # interfaces (0.0.0.0) so the service is reachable from LAN/other hosts.
     ports:
       - "7777:8080" # host port 7777 -> container 8080

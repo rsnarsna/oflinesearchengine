@@ -17,25 +17,25 @@ You can generally request a format by using the `format` parameter in the URL. E
 - HTML (default)
 
 ```bash
-curl -s "http://localhost:8888/?q=privacy"
+curl -s "http://localhost:7777/?q=privacy"
 ```
 
 - JSON
 
 ```bash
-curl -s "http://localhost:8888/?q=privacy&format=json"
+curl -s "http://localhost:7777/?q=privacy&format=json"
 ```
 
 - RSS
 
 ```bash
-curl -s "http://localhost:8888/?q=privacy&format=rss"
+curl -s "http://localhost:7777/?q=privacy&format=rss"
 ```
 
 - CSV
 
 ```bash
-curl -s "http://localhost:8888/?q=privacy&format=csv"
+curl -s "http://localhost:7777/?q=privacy&format=csv"
 ```
 
 Notes and caveats
@@ -53,13 +53,13 @@ Examples
 - Basic JSON search with human-readable output (pretty) using `jq`:
 
 ```bash
-curl -s "http://localhost:8888/?q=privacy&format=json" | jq
+curl -s "http://localhost:7777/?q=privacy&format=json" | jq
 ```
 
 - Save CSV results to file:
 
 ```bash
-curl -s "http://localhost:8888/?q=privacy&format=csv" -o results.csv
+curl -s "http://localhost:7777/?q=privacy&format=csv" -o results.csv
 ```
 
 If you want me to add examples for authenticated engine exports or for specific engines (Google, DuckDuckGo,
